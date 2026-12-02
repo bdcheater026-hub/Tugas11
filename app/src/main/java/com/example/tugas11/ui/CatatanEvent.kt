@@ -1,6 +1,6 @@
-package com.example.pertemuan11.ui
+package com.example.tugas11.ui
 
-import com.example.pertemuan11.data.Catatan
+import com.example.tugas11.data.Catatan
 
 /**
  * Semua tindakan pengguna. UI mengirim event, ViewModel yang memutuskan

@@ -1,4 +1,4 @@
-package com.example.pertemuan11.data
+package com.example.tugas11.data
 
 import android.content.Context
 import androidx.room.Database
@@ -9,7 +9,7 @@ import androidx.room.RoomDatabase
  * Database Room menyatukan entity dan DAO, lalu membuka satu file SQLite.
  *
  * Instance dijaga tunggal. Membuka database berulang kali boros dan bisa bentrok.
- * Selalu pakai applicationContext, bukan Activity, supaya database tidak ikut
+ * Selalu memakai applicationContext, bukan Activity, supaya database tidak ikut
  * tertahan oleh layar yang sudah ditutup.
  *
  * exportSchema dimatikan karena praktikum ini belum memakai file skema.

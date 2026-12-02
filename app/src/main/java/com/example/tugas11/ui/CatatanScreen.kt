@@ -1,4 +1,4 @@
-package com.example.pertemuan11.ui
+package com.example.tugas11.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -27,8 +27,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.pertemuan11.data.Catatan
-import com.example.pertemuan11.ui.theme.Pertemuan11Theme
+import com.example.tugas11.data.Catatan
+import com.example.tugas11.ui.theme.Tugas11Theme
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -218,7 +218,7 @@ private fun formatWaktu(epochMillis: Long): String {
 @Preview(showBackground = true, name = "Ada catatan")
 @Composable
 private fun CatatanContentPreview() {
-    Pertemuan11Theme {
+    Tugas11Theme {
         CatatanContent(
             state = CatatanUiState(
                 sedangMemuat = false,
@@ -242,7 +242,7 @@ private fun CatatanContentPreview() {
 @Composable
 private fun CatatanEditPreview() {
     val catatan = Catatan(id = 2, judul = "DataStore", isi = "Preferensi nama", dibuatPada = 1_764_000_000_000)
-    Pertemuan11Theme {
+    Tugas11Theme {
         CatatanContent(
             state = CatatanUiState(
                 sedangMemuat = false,

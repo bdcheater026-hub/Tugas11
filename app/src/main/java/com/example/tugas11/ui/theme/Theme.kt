@@ -1,4 +1,4 @@
-package com.example.pertemuan11.ui.theme
+package com.example.tugas11.ui.theme
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.lightColorScheme
@@ -16,7 +16,7 @@ private val LightColorScheme = lightColorScheme(
 )
 
 @Composable
-fun Pertemuan11Theme(
+fun Tugas11Theme(
     content: @Composable () -> Unit
 ) {
     MaterialTheme(

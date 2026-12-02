@@ -1,4 +1,4 @@
-package com.example.pertemuan11.data
+package com.example.tugas11.data
 
 import androidx.room.Dao
 import androidx.room.Delete

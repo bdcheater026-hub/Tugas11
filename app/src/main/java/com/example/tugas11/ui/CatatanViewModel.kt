@@ -1,11 +1,11 @@
-package com.example.pertemuan11.ui
+package com.example.tugas11.ui
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.pertemuan11.data.CatatanDatabase
-import com.example.pertemuan11.data.CatatanRepository
-import com.example.pertemuan11.data.PengaturanDataStore
+import com.example.tugas11.data.CatatanDatabase
+import com.example.tugas11.data.CatatanRepository
+import com.example.tugas11.data.PengaturanDataStore
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -74,7 +74,7 @@ class CatatanViewModel(application: Application) : AndroidViewModel(application)
             is CatatanEvent.NamaBerubah ->
                 _uiState.update { it.copy(namaInput = event.nilai) }
             CatatanEvent.SimpanNama -> simpanNama()
-            is CatatanEvent.TampilkanIsiBerubah -> ubahTampilanIsi(event.nilai)
+            is CatatanEvent.TampilkanIsiBerubah -> ubahTampilkanIsi(event.nilai)
         }
     }
 
@@ -134,7 +134,7 @@ class CatatanViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    private fun ubahTampilanIsi(tampilkan: Boolean) {
+    private fun ubahTampilkanIsi(tampilkan: Boolean) {
         viewModelScope.launch {
             repository.simpanTampilkanIsi(tampilkan)
         }

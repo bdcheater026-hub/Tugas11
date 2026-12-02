@@ -1,4 +1,4 @@
-package com.example.pertemuan11.data
+package com.example.tugas11.data
 
 import android.content.Context
 import androidx.datastore.preferences.core.booleanPreferencesKey
