@@ -13,11 +13,11 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface TugasDao {
     // 1. Amati semua tugas
-    @Query("SELECT * FROM tugas ORDER BY dibuat_pada DESC")
+    @Query("SELECT * FROM tugas ORDER BY id DESC")
     fun amatiSemua(): Flow<List<Tugas>>
 
     // 2. Filter "belum selesai" ditulis di SQL
-    @Query("SELECT * FROM tugas WHERE selesai = 0 ORDER BY dibuat_pada DESC")
+    @Query("SELECT * FROM tugas WHERE selesai = 0 ORDER BY id DESC")
     fun amatiBelumSelesai(): Flow<List<Tugas>>
 
     // 3. Hitung jumlah tugas yang belum selesai

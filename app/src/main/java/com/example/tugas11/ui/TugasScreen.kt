@@ -29,9 +29,6 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.tugas11.data.Tugas
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 @Composable
 fun TugasScreen(viewModel: TugasViewModel = viewModel()) {
@@ -195,7 +192,7 @@ private fun KartuTugas(
                     style = MaterialTheme.typography.bodyMedium
                 )
                 Text(
-                    text = formatWaktu(tugas.dibuatPada),
+                    text = tugas.dibuatPada,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -210,9 +207,4 @@ private fun KartuTugas(
             }
         }
     }
-}
-
-private fun formatWaktu(epochMillis: Long): String {
-    val pemformat = SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.forLanguageTag("id-ID"))
-    return pemformat.format(Date(epochMillis))
 }
