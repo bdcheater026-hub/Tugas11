@@ -8,28 +8,23 @@ import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
-/**
- * Delegate ini wajib berada di tingkat file, bukan di dalam kelas.
- * DataStore menolak dibuat dua kali untuk nama file yang sama.
- */
-private val Context.pengaturanDataStore by preferencesDataStore(name = "pengaturan_catatan")
+private val Context.pengaturanDataStore by preferencesDataStore(name = "pengaturan_tugas")
 
 private object KunciPengaturan {
     val NAMA_PENGGUNA = stringPreferencesKey("nama_pengguna")
-    val TAMPILKAN_ISI = booleanPreferencesKey("tampilkan_isi")
+    val HANYA_BELUM_SELESAI = booleanPreferencesKey("hanya_belum_selesai")
 }
 
 /**
- * Menyimpan pengaturan kecil berbentuk kunci-nilai.
- * Bukan tempat daftar catatan: itu tugas Room.
+ * Menyimpan preferensi nama mahasiswa dan saklar filter "Hanya Belum Selesai".
  */
 class PengaturanDataStore(private val context: Context) {
     val namaPengguna: Flow<String> = context.pengaturanDataStore.data.map { preferensi ->
         preferensi[KunciPengaturan.NAMA_PENGGUNA] ?: ""
     }
 
-    val tampilkanIsi: Flow<Boolean> = context.pengaturanDataStore.data.map { preferensi ->
-        preferensi[KunciPengaturan.TAMPILKAN_ISI] ?: true
+    val hanyaBelumSelesai: Flow<Boolean> = context.pengaturanDataStore.data.map { preferensi ->
+        preferensi[KunciPengaturan.HANYA_BELUM_SELESAI] ?: false
     }
 
     suspend fun simpanNama(nama: String) {
@@ -38,9 +33,9 @@ class PengaturanDataStore(private val context: Context) {
         }
     }
 
-    suspend fun simpanTampilkanIsi(tampilkan: Boolean) {
+    suspend fun simpanHanyaBelumSelesai(hanyaBelumSelesai: Boolean) {
         context.pengaturanDataStore.edit { preferensi ->
-            preferensi[KunciPengaturan.TAMPILKAN_ISI] = tampilkan
+            preferensi[KunciPengaturan.HANYA_BELUM_SELESAI] = hanyaBelumSelesai
         }
     }
 }
